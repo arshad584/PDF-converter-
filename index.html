@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftPDF | Professional Converter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- COLORFUL BACKGROUND BLOBS -->
+    <div class="blob-c">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Swift<span>PDF</span></h1>
+            <p>The fastest, most colorful way to create documents.</p>
+        </header>
+
+        <!-- UPLOAD SECTION -->
+        <div class="card upload-card" id="dropZone">
+            <div class="icon-circle upload-icon">
+                <i class="fas fa-images"></i>
+            </div>
+            <h2>Step 1: Select Images</h2>
+            <p>Drag your files here or click the button below</p>
+            <button class="btn btn-purple" onclick="document.getElementById('imageInput').click()">
+                <i class="fas fa-plus-circle"></i> Add Images
+            </button>
+            <input type="file" id="imageInput" accept="image/*" multiple hidden>
+        </div>
+
+        <!-- PREVIEW SECTION (Only shows when images added) -->
+        <div id="fileListContainer" class="card preview-card" style="display: none;">
+            <div class="preview-header">
+                <h3>Files ready for conversion</h3>
+                <button id="clearAll" class="clear-btn">Clear All</button>
+            </div>
+            <div id="fileList" class="file-grid"></div>
+        </div>
+
+        <!-- CONVERT SECTION -->
+        <div class="card action-card">
+            <div class="icon-circle convert-icon">
+                <i class="fas fa-file-export"></i>
+            </div>
+            <h2>Step 2: Generate PDF</h2>
+            <p>Once you are happy with the images, click below.</p>
+            <button id="downloadBtn" class="btn btn-green" disabled>
+                <strong>Download PDF Now</strong>
+            </button>
+        </div>
+
+        <footer>
+            <p>© SwiftPDF • High Quality Conversion</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
