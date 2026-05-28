@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SwiftPDF | Professional Converter</title>
+    <title>SwiftPDF | Centered & Colorful</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -18,48 +18,48 @@
         <div class="blob b3"></div>
     </div>
 
-    <div class="container">
+    <div class="main-layout">
         <header>
             <h1>Swift<span>PDF</span></h1>
-            <p>The fastest, most colorful way to create documents.</p>
+            <p>The fastest way to create documents, perfectly aligned.</p>
         </header>
 
-        <!-- UPLOAD SECTION -->
-        <div class="card upload-card" id="dropZone">
-            <div class="icon-circle upload-icon">
-                <i class="fas fa-images"></i>
+        <div class="container">
+            <!-- UPLOAD SECTION -->
+            <div class="card upload-card" id="dropZone">
+                <div class="icon-circle upload-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <h2>Step 1: Select Images</h2>
+                <p>Drag your files here or click the button below</p>
+                <button class="btn btn-purple" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-plus-circle"></i> Add Images
+                </button>
+                <input type="file" id="imageInput" accept="image/*" multiple hidden>
             </div>
-            <h2>Step 1: Select Images</h2>
-            <p>Drag your files here or click the button below</p>
-            <button class="btn btn-purple" onclick="document.getElementById('imageInput').click()">
-                <i class="fas fa-plus-circle"></i> Add Images
-            </button>
-            <input type="file" id="imageInput" accept="image/*" multiple hidden>
-        </div>
 
-        <!-- PREVIEW SECTION (Only shows when images added) -->
-        <div id="fileListContainer" class="card preview-card" style="display: none;">
-            <div class="preview-header">
+            <!-- PREVIEW SECTION -->
+            <div id="fileListContainer" class="card preview-card" style="display: none;">
                 <h3>Files ready for conversion</h3>
+                <div id="fileList" class="file-grid"></div>
                 <button id="clearAll" class="clear-btn">Clear All</button>
             </div>
-            <div id="fileList" class="file-grid"></div>
-        </div>
 
-        <!-- CONVERT SECTION -->
-        <div class="card action-card">
-            <div class="icon-circle convert-icon">
-                <i class="fas fa-file-export"></i>
+            <!-- CONVERT SECTION -->
+            <div class="card action-card">
+                <div class="icon-circle convert-icon">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <h2>Step 2: Generate PDF</h2>
+                <p>Ready? Click the button below to download.</p>
+                <button id="downloadBtn" class="btn btn-green" disabled>
+                    Download PDF Now
+                </button>
             </div>
-            <h2>Step 2: Generate PDF</h2>
-            <p>Once you are happy with the images, click below.</p>
-            <button id="downloadBtn" class="btn btn-green" disabled>
-                <strong>Download PDF Now</strong>
-            </button>
         </div>
 
         <footer>
-            <p>© SwiftPDF • High Quality Conversion</p>
+            <p>© 2024 SwiftPDF • High Quality Conversion</p>
         </footer>
     </div>
 
