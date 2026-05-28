@@ -6,7 +6,6 @@ const clearAll = document.getElementById('clearAll');
 
 let imagesArray = [];
 
-// Handle image picking
 imageInput.addEventListener('change', (e) => {
     const files = Array.from(e.target.files);
     files.forEach(file => {
@@ -22,7 +21,7 @@ imageInput.addEventListener('change', (e) => {
 function renderPreview() {
     fileList.innerHTML = '';
     if (imagesArray.length > 0) {
-        fileListContainer.style.display = 'block';
+        fileListContainer.style.display = 'flex'; // Changed to flex for centering
         downloadBtn.disabled = false;
     } else {
         fileListContainer.style.display = 'none';
@@ -49,13 +48,13 @@ downloadBtn.onclick = () => {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     
-    downloadBtn.innerText = "MAKING YOUR PDF...";
+    downloadBtn.innerText = "Processing...";
 
     imagesArray.forEach((data, i) => {
         if (i > 0) doc.addPage();
         doc.addImage(data, 'JPEG', 10, 10, 190, 0);
     });
 
-    doc.save('SwiftPDF_Export.pdf');
-    downloadBtn.innerText = "DOWNLOAD PDF NOW";
+    doc.save('SwiftPDF_Document.pdf');
+    downloadBtn.innerText = "Download PDF Now";
 };
